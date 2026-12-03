@@ -1,0 +1,7 @@
+{
+  "bundle": "t005_logistic_loan_approval",
+  "source_file": "DataAnalysis.sas",
+  "source_blob_sha": "b7902e5607f7859e8f60936ef51bb1052a48314c",
+  "source_commit": "cba65fd0f4582212a382bb7ccdbc5f384c71b108",
+  "notes": "PROC LOGISTIC loan approval model with CLASS variables (lines 1315-1340 of DataAnalysis.sas, unchanged); autoexec supplies a 60-row stand-in for the LIB06725 tables."
+}

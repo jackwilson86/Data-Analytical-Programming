@@ -1,0 +1,12 @@
+                   Figure Number 2 - Univariate Analaysis of the categorical variable FAMILY_MEMBERS                   1
+                                                                                  15:26 Thursday, December 3, 2026
+
+                                                   The FREQ Procedure
+
+                                                                     Cumulative    Cumulative
+                          FAMILY_MEMBERS    Frequency     Percent     Frequency      Percent
+                          -------------------------------------------------------------------
+                          0                       15       25.00            15        25.00
+                          1                       18       30.00            33        55.00
+                          2                       11       18.33            44        73.33
+                          3+                      16       26.67            60       100.00

@@ -1,0 +1,63 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* stand-in for the author's permanent library LIB06725: a small table with the same columns */
+5          libname LIB06725 '.';
+NOTE: Library LIB06725 assigned path=..
+6
+7          data LIB06725.TRAINING_DS;
+8            length SME_LOAN_ID_NO $8 GENDER $6 MARITAL_STATUS $8 FAMILY_MEMBERS $2 QUALIFICATION $12
+9                   EMPLOYMENT $12 LOAN_HISTORY $1 LOAN_LOCATION $10 LOAN_APPROVAL_STATUS $1;
+10           infile datalines;
+11           input SME_LOAN_ID_NO GENDER MARITAL_STATUS FAMILY_MEMBERS QUALIFICATION EMPLOYMENT
+12                 CANDIDATE_INCOME GUARANTEE_INCOME LOAN_AMOUNT LOAN_DURATION LOAN_HISTORY
+13                 LOAN_LOCATION LOAN_APPROVAL_STATUS;
+14         datalines;
+75         ;
+76         run;
+NOTE: DATA LIB06725.TRAINING_DS
+
+NOTE: Processing inline DATALINES (60 lines)
+
+NOTE: The data set LIB06725.TRAINING_DS has 60 observations and 13 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+77
+78         /* the author's scoring table has the same columns without the target */
+79         data LIB06725.TESTING_DS;
+80           set LIB06725.TRAINING_DS(drop=LOAN_APPROVAL_STATUS);
+81         run;
+NOTE: DATA LIB06725.TESTING_DS
+
+
+NOTE: There were 60 observations read from the data set LIB06725.TRAINING_DS.
+NOTE: The data set LIB06725.TESTING_DS has 60 observations and 12 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+82
+83         TITLE1 'Figure number 1 - Bivariate analysis of the variables';
+84         TITLE2 '( LOAN_LOCATION - Categorical variables vs CANDIDATE_INCOME- Continuous variables' );
+85         FOOTNOTE '----END------';
+86
+87         PROC MEANS DATA =LIB06725.TRAINING_DS;
+88
+89         CLASS LOAN_LOCATION;
+90         VAR CANDIDATE_INCOME;
+91
+92         RUN;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+93
+94         PROC SGPLOT DATA =LIB06725.TRAINING_DS;
+95
+96         VBOX CANDIDATE_INCOME / CATEGORY = LOAN_LOCATION;
+97         /* Loan_location -> X axis ; Candidate_income -> Y axis */
+98         TITLE 'Figure number 1 - Bivariate analysis of the variables: LOAN_LOCATION - Categorical variables vs CANDIDATE_INCOME- Continuous variables';
+99
+100        RUN;
+NOTE: PROC SGPLOT data=LIB06725.TRAINING_DS
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg

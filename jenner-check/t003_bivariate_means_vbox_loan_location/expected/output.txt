@@ -1,0 +1,20 @@
+                                 Figure number 1 - Bivariate analysis of the variables                                 1
+                                                                                  15:26 Thursday, December 3, 2026
+                   ( LOAN_LOCATION - Categorical variables vs CANDIDATE_INCOME- Continuous variables)
+
+                                                  The MEANS Procedure
+
+                                         Analysis Variable : CANDIDATE_INCOME
+
+                                 N
+              LOAN_LOCATION    Obs     N            Mean         Std Dev         Minimum          Maximum
+              -------------------------------------------------------------------------------------------
+              Rural             17    17    7876.4705882    3666.8326611    2600.0000000    14200.0000000
+
+              Semiurban         23    23    8300.0000000    3217.7066932    3200.0000000    13000.0000000
+
+              Urban             20    20    8605.0000000    3603.7224906    3600.0000000    14500.0000000
+              -------------------------------------------------------------------------------------------
+
+
+                                                     ----END------

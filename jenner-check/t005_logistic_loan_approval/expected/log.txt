@@ -1,0 +1,70 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* stand-in for the author's permanent library LIB06725: a small table with the same columns */
+5          libname LIB06725 '.';
+NOTE: Library LIB06725 assigned path=..
+6
+7          data LIB06725.TRAINING_DS;
+8            length SME_LOAN_ID_NO $8 GENDER $6 MARITAL_STATUS $8 FAMILY_MEMBERS $2 QUALIFICATION $12
+9                   EMPLOYMENT $12 LOAN_HISTORY $1 LOAN_LOCATION $10 LOAN_APPROVAL_STATUS $1;
+10           infile datalines;
+11           input SME_LOAN_ID_NO GENDER MARITAL_STATUS FAMILY_MEMBERS QUALIFICATION EMPLOYMENT
+12                 CANDIDATE_INCOME GUARANTEE_INCOME LOAN_AMOUNT LOAN_DURATION LOAN_HISTORY
+13                 LOAN_LOCATION LOAN_APPROVAL_STATUS;
+14         datalines;
+75         ;
+76         run;
+NOTE: DATA LIB06725.TRAINING_DS
+
+NOTE: Processing inline DATALINES (60 lines)
+
+NOTE: The data set LIB06725.TRAINING_DS has 60 observations and 13 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+77
+78         /* the author's scoring table has the same columns without the target */
+79         data LIB06725.TESTING_DS;
+80           set LIB06725.TRAINING_DS(drop=LOAN_APPROVAL_STATUS);
+81         run;
+NOTE: DATA LIB06725.TESTING_DS
+
+
+NOTE: There were 60 observations read from the data set LIB06725.TRAINING_DS.
+NOTE: The data set LIB06725.TESTING_DS has 60 observations and 12 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+82
+83         PROC LOGISTIC DATA = LIB06725.TRAINING_DS OUTMODEL=LIB06725.TRAINING_DS_MODEL;
+84         CLASS
+85         GENDER
+86         FAMILY_MEMBERS
+87         LOAN_LOCATION
+88         LOAN_HISTORY
+89         MARITAL_STATUS
+90         QUALIFICATION
+91         EMPLOYMENT;
+92         /*Above are categorical variables */
+93         MODEL LOAN_APPROVAL_STATUS = /* place here all predictor variables */
+94         /* LOAN_APPLICATION_STATUS is a target variable */
+95         GENDER
+96         FAMILY_MEMBERS
+97         LOAN_LOCATION
+98         LOAN_HISTORY
+99         MARITAL_STATUS
+100        QUALIFICATION
+101        EMPLOYMENT
+102        LOAN_AMOUNT
+103        LOAN_DURATION;
+104        OUTPUT OUT = LIB06725.TRAINING_OUT_DS P = PRED_PROB;
+105        /*PRED_PROB ->Predicted probablity - variable to hold the predicted probability
+106        OUT -> the output will be stored in the dataset
+107        Akaike Information criterion must ( AIC ) < SC (Schwarz Criterion) */
+108        RUN;
+NOTE: PROC LOGISTIC data=LIB06725.TRAINING_DS
+
+NOTE: Output dataset LIB06725.TRAINING_OUT_DS written with 60 observations.
+NOTE: OUTMODEL dataset LIB06725.TRAINING_DS_MODEL written.
